@@ -1,12 +1,13 @@
-# 🚀 AI LaunchKit + Archon - Local Edition
+# 🚀 Ultimate AI LaunchKit by Jude
 
 <div align="center">
 
 **Complete Self-Hosted AI Development Platform**  
-*Deploy 50+ AI services locally with one command*
+*Deploy 58+ AI services locally with one command*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Based on](https://img.shields.io/badge/Forked%20from-ai--launchkit-green)](https://github.com/freddy-schuetz/ai-launchkit)
+[![Based on](https://img.shields.io/badge/Inspired%20by-ai--launchkit-green)](https://github.com/freddy-schuetz/ai-launchkit)
+[![Archon](https://img.shields.io/badge/Powered%20by-Archon%20OS-blue)](https://github.com/coleam00/Archon)
 
 [Quick Start](#-quick-start) • [Features](#-whats-included) • [Installation](#-installation) • [Services](#-all-services) • [Troubleshooting](#-troubleshooting)
 
@@ -14,26 +15,31 @@
 
 ---
 
-## 🎯 What is AI LaunchKit Local Edition?
+## 🎯 What is Ultimate AI LaunchKit?
 
-AI LaunchKit Local Edition is a comprehensive, **100% locally-hosted** AI development platform that deploys **50+ pre-configured AI services** with a single command. No cloud dependencies, no external APIs required (unless you want them). Everything runs on your machine or local server.
+Ultimate AI LaunchKit is a comprehensive, **100% locally-hosted** AI development platform that deploys **58+ pre-configured AI services** with a single command. No cloud dependencies, no external APIs required (unless you want them). Everything runs on your machine or local server.
 
-This fork enhances the original AI LaunchKit with:
-- ✅ **Archon OS Integration** - Complete AI agent platform with MCP support
-- ✅ **Fixed Supabase Configuration** - Single instance serving all services  
-- ✅ **Enhanced Service Selection** - Interactive menu to choose exactly what you need
-- ✅ **Portable Installation** - Run anywhere without pre-existing dependencies
-- ✅ **50+ AI Services** - From LLMs to vector databases to automation tools
+This project is inspired by the amazing work of:
+- **[AI LaunchKit](https://github.com/freddy-schuetz/ai-launchkit)** by Friedemann Schuetz - The original comprehensive AI service launcher
+- **[Archon OS](https://github.com/coleam00/Archon)** by Cole Medin - The powerful AI agent platform with MCP support
+- **[n8n-installer](https://github.com/kossakovsky/n8n-installer)** by Kossakovsky - Installation automation expertise
+
+The Ultimate AI LaunchKit enhances these projects with:
+- ✅ **Windows Batch Installer** - Single .bat file, no dependencies needed
+- ✅ **58+ AI Services** - Most comprehensive local AI stack available
+- ✅ **Number-Based Selection** - Easy service selection with number input
+- ✅ **Auto-Generated Credentials** - Secure passwords generated automatically
+- ✅ **Local-First Philosophy** - Your local version always takes precedence
+- ✅ **Unified Supabase** - Single database instance serving all services
 
 ### 🎬 Quick Demo
 
 ```bash
 # Windows (Run as Administrator)
-AI-LAUNCHKIT-INSTALLER.bat
+ULTIMATE-INSTALLER-BY-JUDE.bat
 
-# Linux/Mac
-chmod +x archon-installer.sh
-./archon-installer.sh
+# You'll be presented with a numbered list of 58 services
+# Simply type the numbers of the services you want (e.g., 1,3,5,10)
 ```
 
 **That's it!** Select your services and have your AI stack ready in minutes.
@@ -432,10 +438,14 @@ This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENS
 
 ## 🙏 Acknowledgments
 
-- Original [AI LaunchKit](https://github.com/freddy-schuetz/ai-launchkit) by Friedemann Schuetz
-- [n8n-installer](https://github.com/kossakovsky/n8n-installer) by kossakovsky
-- [Archon OS](https://github.com/opendevin/archon) team
-- All the amazing open-source projects included
+Special thanks to the original authors and maintainers whose work inspired this project:
+
+- **[Friedemann Schuetz](https://github.com/freddy-schuetz)** - Creator of the original [AI LaunchKit](https://github.com/freddy-schuetz/ai-launchkit), which provided the foundation and comprehensive service collection for this project
+- **[Cole Medin](https://github.com/coleam00)** - Creator of [Archon OS](https://github.com/coleam00/Archon), the powerful AI agent platform that powers the core functionality
+- **[Kossakovsky](https://github.com/kossakovsky)** - Creator of [n8n-installer](https://github.com/kossakovsky/n8n-installer), whose installation patterns influenced the batch installer design
+- All the amazing open-source AI projects included in this platform
+
+This project stands on the shoulders of giants. The Ultimate AI LaunchKit is a tribute to the incredible open-source AI community and aims to make their combined work more accessible to everyone.
 
 ---
 

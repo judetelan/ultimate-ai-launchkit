@@ -20,6 +20,9 @@ REM ############################################################################
 REM # Auto-Update Check
 REM ############################################################################
 
+REM Skip auto-update check - local version is primary
+goto SKIP_UPDATE
+
 echo Checking for updates from GitHub...
 
 REM Initialize/update from GitHub repo
@@ -230,7 +233,7 @@ echo   [2] Quick Presets         - Pre-configured stacks
 echo   [3] View Installed        - Check running services
 echo   [4] Manage Services       - Start/Stop/Remove
 echo   [5] Show Credentials      - Display all credentials
-echo   [6] Update Installer      - Check for updates
+echo   [6] Sync with GitHub      - Check for updates
 echo   [7] About                 - About this installer
 echo   [8] Exit
 echo.
@@ -1030,76 +1033,128 @@ goto MAIN_MENU
 :UPDATE_INSTALLER
 echo.
 echo ================================================================================
-echo                         CHECKING FOR UPDATES
+echo                    SYNC WITH GITHUB REPOSITORY
+echo ================================================================================
+echo.
+echo What would you like to do?
+echo.
+echo   [1] Push your local changes TO GitHub (upload your version)
+echo   [2] Pull updates FROM GitHub (download latest version)
+echo   [3] View differences between local and remote
+echo   [4] Cancel
+echo.
+set /p sync_choice="Select option [1-4]: "
+
+if "%sync_choice%"=="1" goto PUSH_TO_GITHUB
+if "%sync_choice%"=="2" goto PULL_FROM_GITHUB
+if "%sync_choice%"=="3" goto VIEW_DIFFERENCES
+if "%sync_choice%"=="4" goto MAIN_MENU
+
+goto UPDATE_INSTALLER
+
+:PUSH_TO_GITHUB
+echo.
+echo ================================================================================
+echo                    PUSH LOCAL CHANGES TO GITHUB
+echo ================================================================================
+echo.
+echo This will upload YOUR version to GitHub, replacing the online version.
+echo.
+choice /c YN /n /m "Continue? [Y/N]: "
+
+if !errorlevel!==1 (
+    echo.
+    
+    REM Check if git repo exists
+    if not exist .git (
+        echo Initializing git repository...
+        git init
+        git remote add origin https://github.com/judetelan/ai-launchkit.git
+    )
+    
+    echo Adding all files...
+    git add -A
+    
+    echo Creating commit...
+    git commit -m "Update from local version - %date% %time%" 2>nul
+    
+    echo Pushing to GitHub...
+    git push origin main --force
+    
+    if !errorlevel!==0 (
+        echo.
+        echo [OK] Successfully pushed your version to GitHub!
+        echo Your local version is now the master version online.
+    ) else (
+        echo.
+        echo [ERROR] Failed to push. You may need to authenticate with GitHub.
+        echo Try running: git push origin main
+    )
+) else (
+    echo Cancelled.
+)
+echo.
+pause
+goto MAIN_MENU
+
+:PULL_FROM_GITHUB
+echo.
+echo ================================================================================
+echo                    PULL UPDATES FROM GITHUB
+echo ================================================================================
+echo.
+echo WARNING: This will replace your local files with the GitHub version!
+echo.
+choice /c YN /n /m "Continue? [Y/N]: "
+
+if !errorlevel!==1 (
+    echo.
+    
+    REM Backup current version
+    echo Creating backup...
+    if not exist backups mkdir backups
+    copy *.bat backups\ >nul 2>&1
+    
+    echo Fetching from GitHub...
+    git fetch origin main
+    
+    echo Resetting to GitHub version...
+    git reset --hard origin/main
+    
+    if !errorlevel!==0 (
+        echo.
+        echo [OK] Updated to GitHub version!
+        echo Your previous version is backed up in the 'backups' folder.
+    ) else (
+        echo.
+        echo [ERROR] Update failed.
+    )
+) else (
+    echo Cancelled.
+)
+echo.
+pause
+goto MAIN_MENU
+
+:VIEW_DIFFERENCES
+echo.
+echo ================================================================================
+echo                        VERSION COMPARISON
 echo ================================================================================
 echo.
 
-REM Check if git repo exists
-if not exist .git (
-    echo Initializing git repository...
-    git init
-    git remote add origin https://github.com/judetelan/ai-launchkit.git
-)
-
-echo Fetching latest updates from GitHub...
 git fetch origin main >nul 2>&1
 
-REM Check if updates are available
-for /f %%i in ('git rev-parse HEAD 2^>nul') do set LOCAL_VERSION=%%i
-for /f %%i in ('git rev-parse origin/main 2^>nul') do set REMOTE_VERSION=%%i
+echo Local changes:
+git status --short
+echo.
 
-if "!LOCAL_VERSION!"=="!REMOTE_VERSION!" (
-    echo.
-    echo [OK] You already have the latest version!
-    echo.
-) else (
-    echo.
-    echo New version available!
-    echo.
-    choice /c YN /n /m "Download and install update? [Y/N]: "
-    
-    if !errorlevel!==1 (
-        echo.
-        echo Preparing for update...
-        
-        REM Stash any local changes
-        git stash 2>nul
-        
-        echo Downloading updates...
-        git pull origin main
-        
-        if !errorlevel!==0 (
-            echo.
-            echo ================================================================================
-            echo                         UPDATE SUCCESSFUL!
-            echo ================================================================================
-            echo.
-            echo The installer has been updated to the latest version.
-            echo.
-            choice /c YN /n /m "Restart installer with new version? [Y/N]: "
-            
-            if !errorlevel!==1 (
-                echo.
-                echo ================================================================================
-                echo         Installer updated! Please restart manually.
-                echo ================================================================================
-                echo.
-                echo The installer has been updated successfully.
-                echo Please close this window and run ULTIMATE-INSTALLER-BY-JUDE.bat again
-                echo to use the new version.
-                echo.
-                pause
-                exit /b 0
-            )
-        ) else (
-            echo.
-            echo [ERROR] Update failed. Please check your internet connection.
-            echo.
-            pause
-        )
-    )
+echo Comparing with GitHub:
+git log HEAD..origin/main --oneline 2>nul
+if !errorlevel! neq 0 (
+    echo No differences found or not connected to GitHub.
 )
 
 echo.
 pause
-goto MAIN_MENU
+goto UPDATE_INSTALLER
